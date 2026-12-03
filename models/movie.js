@@ -76,7 +76,7 @@ schema.virtual('options').get(function () {
             <a href="#" class="dropdown-toggle btn btn-icon btn-trigger" data-bs-toggle="dropdown"><em class="icon ni ni-more-h"></em></a>
             <div class="dropdown-menu dropdown-menu-end">
                 <ul class="link-list-opt no-bdr">
-                    <li><a href="#"><em class="icon ni ni-eye"></em><span>View Movie Details</span></a></li>
+                    <li><a href="/films/${this._id}"><em class="icon ni ni-eye"></em><span>View Movie Details</span></a></li>
                 </ul>
             </div>
         </div>
@@ -86,6 +86,9 @@ schema.virtual('options').get(function () {
     return content;
 
 });
+
+schema.index({ title: 1 });
+schema.index({ original_language: 1, poster_downloaded: 1 });
 
 const Movie = mongoose.model('movies', schema);
 

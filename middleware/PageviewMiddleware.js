@@ -1,17 +1,19 @@
 import Pageview from '../models/pageview.js'
+import logger from '../startup/logger.js'
 
 function storePageview(req, res, next){
-    const ip = req.ip;
+    if (req.path.startsWith('/api/')) {
+        return next();
+    }
+
     const pageview = new Pageview({
-        ip:ip,
-        page:req.path
-    });    
-    pageview.save().then(()=> {
-        next();
-    }).catch(err => {
-        console.error(err);
-        next();
+        ip: req.ip,
+        page: req.path
     });
+    pageview.save().catch(err => {
+        logger.error('Failed to store pageview', err);
+    });
+    next();
 }
 
 export default storePageview;

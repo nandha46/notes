@@ -23,4 +23,14 @@ router.get('/tvshows-to-download', authMiddleware, async (req, res) => {
     res.status(200).render('tvshows/toDownloadTv', {title: "TV Shows Download list", allWatchlists: allWatchlists});
 });
 
+router.get('/watched-tvshows', authMiddleware, async (req, res) => {
+    const watchedShows = await Watchlist.find({ mediaType: 2, completed: true }).populate('tvshow tags');
+    res.status(200).render('tvshows/watchedTv', { title: "Watched TV Shows", watchedShows });
+});
+
+router.post('/watched-tvshows/:id', authMiddleware, async (req, res) => {
+    await Watchlist.findByIdAndUpdate(req.params.id, { completed: true });
+    res.redirect('/tvshows-to-download');
+});
+
 export default router;

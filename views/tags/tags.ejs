@@ -1,0 +1,89 @@
+<%- include('../includes/header') %>
+
+<body class="nk-body bg-lighter npc-general has-sidebar ">
+    <div class="nk-app-root">
+        <div class="nk-main ">
+            <%- include('../includes/sidepanel') %>
+            <div class="nk-wrap ">
+                <%- include('../includes/navbar') %>
+                <div class="nk-content ">
+                    <div class="container-fluid">
+                        <div class="nk-content-inner">
+                            <div class="nk-content-body">
+                                <div class="nk-block-head nk-block-head-sm">
+                                    <div class="nk-block-between">
+                                        <div class="nk-block-head-content">
+                                            <h3 class="nk-block-title page-title">Tags</h3>
+                                            <div class="nk-block-des text-soft">
+                                                <p>Manage <%= tags.length %> media and person tags.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <% if (err) { %>
+                                <div class="alert alert-danger alert-icon">
+                                    <em class="icon ni ni-cross-circle"></em> <%= err %>
+                                </div>
+                                <% } %>
+
+                                <div class="nk-block">
+                                    <div class="card card-bordered mb-4">
+                                        <div class="card-inner">
+                                            <form action="/tags" method="POST" class="row g-3 align-items-end">
+                                                <div class="col-md-6">
+                                                    <label class="form-label" for="tag-name">New Tag Name</label>
+                                                    <input type="text" class="form-control" id="tag-name" name="name" placeholder="e.g. Sci-Fi, Must Watch" required maxlength="50">
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <button type="submit" class="btn btn-primary">
+                                                        <em class="icon ni ni-plus"></em><span>Add Tag</span>
+                                                    </button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+
+                                    <div class="card card-bordered card-preview">
+                                        <div class="card-inner">
+                                            <table class="datatable-init-export table table-bordered" data-export-title="Tags">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Name</th>
+                                                        <th>Popularity</th>
+                                                        <th class="text-end">Actions</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <% for (const tag of tags) { %>
+                                                    <tr>
+                                                        <td><%= tag.name %></td>
+                                                        <td><%= tag.popularity ?? 0 %></td>
+                                                        <td class="text-end">
+                                                            <form action="/tags/<%= tag._id %>/delete" method="POST" class="d-inline">
+                                                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                                    <em class="icon ni ni-trash"></em><span>Delete</span>
+                                                                </button>
+                                                            </form>
+                                                        </td>
+                                                    </tr>
+                                                    <% } %>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <%- include('../includes/footer') %>
+            </div>
+        </div>
+    </div>
+    <%- include('../includes/region-modal') %>
+    <script src="./assets/js/bundle.js?ver=3.0.3"></script>
+    <script src="./assets/js/scripts.js?ver=3.0.3"></script>
+</body>
+
+</html>

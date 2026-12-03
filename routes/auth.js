@@ -27,11 +27,12 @@ router.post('/register', async (req, res) => {
    const hashedPass = await bcrypt.hash(req.body.password, 10);
    user.password = hashedPass;
 
-   user.save().then(() => {
-        res.render('auth/success');
-   }).catch(err => {
-    res.status(400).render('auth/register', {err: err});
-   });
+   try {
+       await user.save();
+       res.render('auth/success');
+   } catch (err) {
+       res.status(400).render('auth/register', { err });
+   }
 
 });
 
@@ -40,8 +41,8 @@ router.get('/login', (req, res) => {
 });
 
 router.get('/logout', (req, res) => {
-    res.cookie('jwt', "", 10);
-    res.send('Logged out');
+    res.clearCookie('jwt');
+    res.redirect(302, '/login');
 });
 
 router.post('/login', async (req, res) => {
@@ -67,11 +68,16 @@ router.post('/login', async (req, res) => {
         return res.status(400).render('auth/login', {err: 'Invalid email or password'});
     }
     
-   return res.cookie('jwt', user.generateAuthToken()).redirect(302, '/');
+   return res.cookie('jwt', user.generateAuthToken(), {
+       httpOnly: true,
+       sameSite: 'lax',
+       secure: process.env.NODE_ENV === 'production',
+       maxAge: 7 * 24 * 60 * 60 * 1000
+   }).redirect(302, '/');
 });
 
 router.get('/password-reset', (req, res) => {
-    res.render('auth/password-reset');
+    res.status(404).render('auth/error', { code: 404 });
 });
 
 function validate (credentials) {

@@ -9,19 +9,24 @@ import compression from 'compression';
 app.use(compression());
 
 app.use(helmet({
-    contentSecurityPolicy: false
+    contentSecurityPolicy: {
+        useDefaults: true,
+        directives: {
+            "script-src": ["'self'", "'unsafe-inline'"],
+            "script-src-attr": ["'unsafe-inline'"],
+            "img-src": ["'self'", "data:", "https://image.tmdb.org"],
+        },
+    },
 }));
 
 app.use(morgan('dev'));
 
 import config from 'config';
+import validateConfig from './startup/config.js';
+validateConfig();
 
 app.set('view engine', 'ejs');
 app.set('views', './views');
-
-import storePageview from './middleware/PageviewMiddleware.js';
-
-app.use(storePageview);
 
 import cookieParser from 'cookie-parser';
 app.use(cookieParser());

@@ -83,7 +83,7 @@ schema.virtual('options').get(function () {
             <div class="dropdown-menu dropdown-menu-end">
                 <ul class="link-list-opt no-bdr">
                     <li><a href="#"><em class="icon ni ni-edit"></em><span>Edit Person</span></a></li>
-                    <li><a href="#"><em class="icon ni ni-eye"></em><span>View Person</span></a></li>
+                    <li><a href="/persons/${this._id}"><em class="icon ni ni-eye"></em><span>View Person</span></a></li>
                 </ul>
             </div>
         </div>
@@ -122,6 +122,10 @@ schema.virtual('profile').get(function(){
     </div>
 </div>`;
 });
+
+schema.index({ name: 1 });
+schema.index({ imdb_id: 1 });
+schema.index({ poster_downloaded: 1 });
 
 const Person = mongoose.model('persons', schema);
 

@@ -50,7 +50,7 @@ schema.virtual('options').get(function () {
             <a href="#" class="dropdown-toggle btn btn-icon btn-trigger" data-bs-toggle="dropdown"><em class="icon ni ni-more-h"></em></a>
             <div class="dropdown-menu dropdown-menu-end">
                 <ul class="link-list-opt no-bdr">
-                    <li><a href="#"><em class="icon ni ni-eye"></em><span>View Person Details</span></a></li>
+                    <li><a href="/persons/${this.person?._id || this.person}"><em class="icon ni ni-eye"></em><span>View Person Details</span></a></li>
                 </ul>
             </div>
         </div>
@@ -70,6 +70,9 @@ schema.virtual('tag_formatted').get(function (){
     let tag_data = this.tags.map( tag => `<li><span class="badge ${colorArray[Math.floor(Math.random() * colorArray.length)]}">${tag.name}</span></li>`)
     return '<ul class="kanban-item-tags">'+tag_data+'</ul>';
 });
+
+schema.index({ isFavourite: 1 });
+schema.index({ isKnown: 1 });
 
 const FavPerson = mongoose.model('fav_persons', schema);
 

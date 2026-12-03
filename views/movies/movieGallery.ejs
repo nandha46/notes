@@ -17,8 +17,19 @@
                                         <div class="nk-block-head-content">
                                             <h3 class="nk-block-title page-title">Movie Gallery</h3>
                                             <div class="nk-block-des text-soft">
-                                                <p>You have total <span class="text-base"><%= allFilms.length %></span> Movies.</p>
+                                                <p>Showing <span class="text-base"><%= allFilms.length %></span> of <span class="text-base"><%= totalFilms %></span> Movies (Page <%= page %> of <%= totalPages %>).</p>
                                             </div>
+                                        </div>
+                                        <div class="nk-block-head-content">
+                                            <form action="/films/gallery" method="GET" class="d-flex gap-2 align-items-center">
+                                                <select name="lang" class="form-select form-select-sm" style="width: auto;">
+                                                    <option value="">All Languages</option>
+                                                    <% for (const l of languages) { %>
+                                                    <option value="<%= l %>" <%= selectedLang === l ? 'selected' : '' %>><%= l.toUpperCase() %></option>
+                                                    <% } %>
+                                                </select>
+                                                <button type="submit" class="btn btn-sm btn-primary">Filter</button>
+                                            </form>
                                         </div>
                                     </div>
                                 </div><!-- .nk-block-head -->
@@ -39,6 +50,13 @@
                                         </div>
                                         <% } %>
                                     </div>
+                                    <% if (totalPages > 1) { %>
+                                    <div class="mt-4 d-flex justify-content-between align-items-center">
+                                        <a class="btn btn-outline-light bg-white <%= page <= 1 ? 'disabled' : '' %>" href="/films/gallery?page=<%= page - 1 %><%= selectedLang ? `&lang=${encodeURIComponent(selectedLang)}` : '' %>">Previous</a>
+                                        <span class="text-soft">Page <%= page %> of <%= totalPages %></span>
+                                        <a class="btn btn-outline-light bg-white <%= page >= totalPages ? 'disabled' : '' %>" href="/films/gallery?page=<%= page + 1 %><%= selectedLang ? `&lang=${encodeURIComponent(selectedLang)}` : '' %>">Next</a>
+                                    </div>
+                                    <% } %>
                                 </div><!-- .nk-block -->
                             </div>
                         </div>

@@ -68,6 +68,7 @@
                           </li>
                       </ul><!-- .nk-menu-sub -->
                   </li><!-- .nk-menu-item -->
+                  <% if (locals.user && locals.user.isAdmin) { %>
                   <li class="nk-menu-item has-sub">
                       <a href="#" class="nk-menu-link nk-menu-toggle">
                           <span class="nk-menu-icon"><em class="icon ni ni-users"></em></span>
@@ -79,6 +80,7 @@
                           </li>
                       </ul><!-- .nk-menu-sub -->
                   </li><!-- .nk-menu-item -->
+                  <% } %>
                   <li class="nk-menu-item has-sub">
                       <a href="#" class="nk-menu-link nk-menu-toggle">
                           <span class="nk-menu-icon"><em class="icon ni ni-users"></em></span>

@@ -357,8 +357,8 @@ const loadMovieData = (e) => {
 };
 
 const markFavouritePerson = (id) => {
-  fetch(`http://localhost:8000/api/v1/person/fav/${id}`, {
-    method: "GET",
+  fetch(`/api/v1/person/fav/${id}`, {
+    method: "POST",
     headers: {
       accept: "application/json",
     },
@@ -379,8 +379,8 @@ const markFavouritePerson = (id) => {
 };
 
 const markKnownPerson = (id) => {
-  fetch(`http://localhost:8000/api/v1/person/known/${id}`, {
-    method: "GET",
+  fetch(`/api/v1/person/known/${id}`, {
+    method: "POST",
     headers: {
       accept: "application/json",
     },
@@ -400,7 +400,7 @@ const markKnownPerson = (id) => {
 
 const loadPersonsAction = (e) => {
   fetch(`/actions/load-persons-from-cast`, {
-    method: "GET",
+    method: "POST",
     headers: {
       accept: "application/json",
     },

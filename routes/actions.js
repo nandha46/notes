@@ -32,8 +32,8 @@ class TMDBLimiter {
     this.isCoolingDown = false;
     this.coolDownUntil = 0;
     
-    // Refill tokens periodically
-    setInterval(() => this.refill(), 50);
+    // Refill tokens periodically without keeping the event loop alive
+    setInterval(() => this.refill(), 50).unref();
   }
 
   refill() {
@@ -250,7 +250,7 @@ router.post("/stop-sync", authMiddleware, async (req, res) => {
   res.json({ message: "Stop request sent" });
 });
 
-router.get("/load-persons-from-cast", authMiddleware, async (req, res) => {
+router.post("/load-persons-from-cast", authMiddleware, async (req, res) => {
   let status = await SyncStatus.findOne({ syncName: "persons_sync" });
   if (status && status.isRunning) {
     return res.status(400).json({ status: "already_running" });

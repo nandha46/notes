@@ -1,0 +1,72 @@
+<%- include('../includes/header') %>
+
+<body class="nk-body bg-lighter npc-general has-sidebar ">
+    <div class="nk-app-root">
+        <div class="nk-main ">
+            <%- include('../includes/sidepanel') %>
+            <div class="nk-wrap ">
+                <%- include('../includes/navbar') %>
+                <div class="nk-content ">
+                    <div class="container-fluid">
+                        <div class="nk-content-inner">
+                            <div class="nk-content-body">
+                                <div class="nk-block-head nk-block-head-sm">
+                                    <div class="nk-block-between">
+                                        <div class="nk-block-head-content">
+                                            <h3 class="nk-block-title page-title"><%= person.name %></h3>
+                                            <div class="nk-block-des text-soft">
+                                                <p><%= person.known_for_department || 'Person Details' %></p>
+                                            </div>
+                                        </div>
+                                        <div class="nk-block-head-content">
+                                            <a href="/persons" class="btn btn-outline-light bg-white">
+                                                <em class="icon ni ni-arrow-left"></em><span>Back to Persons</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="nk-block">
+                                    <div class="card card-bordered">
+                                        <div class="card-inner">
+                                            <div class="row g-4">
+                                                <div class="col-md-3">
+                                                    <% if (person.profile_path) { %>
+                                                    <img class="w-100 rounded" src="<%= person.poster_downloaded ? `./tmdb/person_posters${person.profile_path}` : `https://image.tmdb.org/t/p/w500${person.profile_path}` %>" alt="<%= person.name %>">
+                                                    <% } else { %>
+                                                    <div class="bg-light text-center p-5 rounded">No Image</div>
+                                                    <% } %>
+                                                </div>
+                                                <div class="col-md-9">
+                                                    <dl class="row g-2">
+                                                        <dt class="col-sm-3">Gender</dt>
+                                                        <dd class="col-sm-9"><%= person.gender %></dd>
+                                                        <dt class="col-sm-3">Birthday</dt>
+                                                        <dd class="col-sm-9"><%= person.birthday %></dd>
+                                                        <dt class="col-sm-3">Place of Birth</dt>
+                                                        <dd class="col-sm-9"><%= person.place_of_birth || '-' %></dd>
+                                                        <dt class="col-sm-3">Popularity</dt>
+                                                        <dd class="col-sm-9"><%= person.popularity ?? '-' %></dd>
+                                                        <dt class="col-sm-3">IMDB ID</dt>
+                                                        <dd class="col-sm-9"><%= person.imdb_id || '-' %></dd>
+                                                        <dt class="col-sm-3">Biography</dt>
+                                                        <dd class="col-sm-9"><%= person.biography || '-' %></dd>
+                                                    </dl>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <%- include('../includes/footer') %>
+            </div>
+        </div>
+    </div>
+    <%- include('../includes/region-modal') %>
+    <script src="./assets/js/bundle.js?ver=3.0.3"></script>
+    <script src="./assets/js/scripts.js?ver=3.0.3"></script>
+</body>
+
+</html>

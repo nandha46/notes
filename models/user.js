@@ -36,7 +36,11 @@ const schema = new mongoose.Schema({
 });
 
 schema.methods.generateAuthToken = function () {
-   return jwt.sign({_id:this._id, isAdmin:this.isAdmin, name:this.name, profile:this.profile, email:this.email}, config.get('jwt_private_key'));
+   return jwt.sign(
+       { _id: this._id, isAdmin: this.isAdmin, name: this.name, profile: this.profile, email: this.email },
+       config.get('jwt_private_key'),
+       { expiresIn: '7d' }
+   );
 }
 
 function validateUser(user) {
