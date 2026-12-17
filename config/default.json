@@ -1,8 +1,8 @@
 {
-    "name":"Notes App",
-    "port":"8000",
-    "tmdb_bearer_token":"",
-    "jwt_private_key":"",
-    "db_url":"mongodb://localhost/",
-    "db_name":"mongo-test"
+    "name": "Notes App",
+    "port": "8000",
+    "tmdb_bearer_token": "",
+    "jwt_private_key": "",
+    "db_url": "mongodb://localhost/",
+    "db_name": "moviebuff_db"
 }

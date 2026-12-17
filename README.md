@@ -32,7 +32,7 @@ Default settings live in `config/default.json`:
 
 - `port`: `8000`
 - `db_url`: `mongodb://localhost/`
-- `db_name`: `mongo-test`
+- `db_name`: `moviebuff_db`
 
 Sensitive values are mapped from environment variables via `config/custom-environment-variables.json`:
 
