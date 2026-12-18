@@ -20,7 +20,7 @@
                                                 <p>Showing <span class="text-base"><%= allFilms.length %></span> of <span class="text-base"><%= totalFilms %></span> Movies (Page <%= page %> of <%= totalPages %>).</p>
                                             </div>
                                         </div>
-                                        <div class="nk-block-head-content">
+                                        <div class="nk-block-head-content d-flex gap-2 align-items-center">
                                             <form action="/films/gallery" method="GET" class="d-flex gap-2 align-items-center">
                                                 <select name="lang" class="form-select form-select-sm" style="width: auto;">
                                                     <option value="">All Languages</option>
@@ -30,6 +30,10 @@
                                                 </select>
                                                 <button type="submit" class="btn btn-sm btn-primary">Filter</button>
                                             </form>
+                                            <div class="btn-group btn-group-sm dt-view-buttons" role="group" aria-label="View mode">
+                                                <a href="/films/gallery" class="btn btn-outline-light btn-view-toggle active" title="Thumbnail View" aria-label="Thumbnail View"><em class="icon ni ni-view-grid-sq"></em></a>
+                                                <a href="/films/all" class="btn btn-outline-light btn-view-toggle" title="List View" aria-label="List View"><em class="icon ni ni-view-list-sq"></em></a>
+                                            </div>
                                         </div>
                                     </div>
                                 </div><!-- .nk-block-head -->

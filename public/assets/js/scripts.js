@@ -524,14 +524,15 @@
   NioApp.DataTable = function (elm, opt) {
     if ($(elm).exists()) {
       $(elm).each(function () {
-        var auto_responsive = $(this).data('auto-responsive'),
-            has_export = typeof opt.buttons !== 'undefined' && opt.buttons ? true : false;
-        var export_title = $(this).data('export-title') ? $(this).data('export-title') : 'Export';
-        var btn = has_export ? '<"dt-export-buttons d-flex align-center"<"dt-export-title d-none d-md-inline-block">B>' : '',
-            btn_cls = has_export ? ' with-export' : '';
+        var $table = $(this),
+            auto_responsive = $table.data('auto-responsive'),
+            thumbnail_url = $table.data('thumbnail-url'),
+            show_view_toggle = (opt && opt.viewToggle) || $table.hasClass('datatable-init-export') || ($table.attr('class') || '').indexOf('datatable-init-export') !== -1;
+        var btn = show_view_toggle ? '<"dt-view-buttons d-flex align-center">' : '',
+            btn_cls = show_view_toggle ? ' with-view-toggle' : '';
         var dom_normal = '<"row justify-between g-2' + btn_cls + '"<"col-7 col-sm-4 text-start"f><"col-5 col-sm-8 text-end"<"datatable-filter"<"d-flex justify-content-end g-2"' + btn + 'l>>>><"datatable-wrap my-3"t><"row align-items-center"<"col-7 col-sm-12 col-md-9"p><"col-5 col-sm-12 col-md-3 text-start text-md-end"i>>';
         var dom_separate = '<"row justify-between g-2' + btn_cls + '"<"col-7 col-sm-4 text-start"f><"col-5 col-sm-8 text-end"<"datatable-filter"<"d-flex justify-content-end g-2"' + btn + 'l>>>><"my-3"t><"row align-items-center"<"col-7 col-sm-12 col-md-9"p><"col-5 col-sm-12 col-md-3 text-start text-md-end"i>>';
-        var dom = $(this).hasClass('is-separate') ? dom_separate : dom_normal;
+        var dom = $table.hasClass('is-separate') ? dom_separate : dom_normal;
         var def = {
           responsive: true,
           autoWidth: false,
@@ -555,8 +556,39 @@
         attr = auto_responsive === false ? extend(attr, {
           responsive: false
         }) : attr;
-        $(this).DataTable(attr);
-        $('.dt-export-title').text(export_title);
+        $table.DataTable(attr);
+
+        if (show_view_toggle) {
+          var $wrapper = $table.closest('.dataTables_wrapper');
+          var $viewContainer = $wrapper.find('.dt-view-buttons');
+          var $toggleGroup = $(
+            '<div class="btn-group btn-group-sm" role="group" aria-label="View mode">' +
+              '<button type="button" class="btn btn-outline-light btn-view-toggle btn-view-thumbnail" data-view="thumbnail" title="Thumbnail View" aria-label="Thumbnail View">' +
+                '<em class="icon ni ni-view-grid-sq"></em>' +
+              '</button>' +
+              '<button type="button" class="btn btn-outline-light btn-view-toggle btn-view-list active" data-view="list" title="List View" aria-label="List View">' +
+                '<em class="icon ni ni-view-list-sq"></em>' +
+              '</button>' +
+            '</div>'
+          );
+          $viewContainer.empty().append($toggleGroup);
+
+          $toggleGroup.on('click', '.btn-view-thumbnail', function () {
+            if (thumbnail_url) {
+              window.location.href = thumbnail_url;
+              return;
+            }
+            $wrapper.addClass('dt-thumbnail-view');
+            $toggleGroup.find('.btn-view-thumbnail').addClass('active');
+            $toggleGroup.find('.btn-view-list').removeClass('active');
+          });
+
+          $toggleGroup.on('click', '.btn-view-list', function () {
+            $wrapper.removeClass('dt-thumbnail-view');
+            $toggleGroup.find('.btn-view-list').addClass('active');
+            $toggleGroup.find('.btn-view-thumbnail').removeClass('active');
+          });
+        }
       });
     }
   }; // DataTable Init @v1.0
@@ -572,7 +604,7 @@
       responsive: {
         details: true
       },
-      buttons: ['copy', 'excel', 'csv', 'pdf', 'colvis']
+      viewToggle: true
     });
     $.fn.DataTable.ext.pager.numbers_length = 7;
   }; // BootStrap Extended
@@ -635,16 +667,41 @@
   NioApp.ModeSwitch = function () {
     var toggle = $('.dark-switch');
 
-    if ($body.hasClass('dark-mode')) {
-      toggle.addClass('active');
-    } else {
-      toggle.removeClass('active');
+    function syncDarkModeUI(isDark) {
+      if (isDark) {
+        toggle.addClass('active');
+        toggle.find('em.icon').removeClass('ni-moon').addClass('ni-sun');
+        toggle.find('span').text('Light Mode');
+        toggle.filter('.nk-quick-nav-icon').attr('title', 'Switch to Light Mode').attr('aria-label', 'Switch to Light Mode');
+      } else {
+        toggle.removeClass('active');
+        toggle.find('em.icon').removeClass('ni-sun').addClass('ni-moon');
+        toggle.find('span').text('Dark Mode');
+        toggle.filter('.nk-quick-nav-icon').attr('title', 'Switch to Dark Mode').attr('aria-label', 'Switch to Dark Mode');
+      }
     }
+
+    var savedMode = null;
+    try {
+      savedMode = localStorage.getItem('darkMode');
+    } catch (err) {}
+
+    if (savedMode === 'true') {
+      $body.addClass('dark-mode');
+    } else if (savedMode === 'false') {
+      $body.removeClass('dark-mode');
+    }
+
+    syncDarkModeUI($body.hasClass('dark-mode'));
 
     toggle.on('click', function (e) {
       e.preventDefault();
-      $(this).toggleClass('active');
       $body.toggleClass('dark-mode');
+      var isDark = $body.hasClass('dark-mode');
+      try {
+        localStorage.setItem('darkMode', isDark ? 'true' : 'false');
+      } catch (err) {}
+      syncDarkModeUI(isDark);
     });
   }; // Knob @v1.0
 

@@ -74,7 +74,7 @@ $(function () {
       stripeClasses: ["nk-tb-item odd", "nk-tb-item even"],
       processing: true,
       serverSide: true,
-      buttons: ["copy", "excel", "csv", "pdf", "colvis"],
+      viewToggle: true,
     });
 
     NioApp.DataTable(".datatable-init-export-serverside-movies", {
@@ -96,7 +96,7 @@ $(function () {
       stripeClasses: ["nk-tb-item odd", "nk-tb-item even"],
       processing: true,
       serverSide: true,
-      buttons: ["copy", "excel", "csv", "pdf", "colvis"],
+      viewToggle: true,
     });
 
     NioApp.DataTable(".datatable-init-export-serverside-fav-persons", {
@@ -122,7 +122,7 @@ $(function () {
       stripeClasses: ["nk-tb-item odd", "nk-tb-item even"],
       processing: true,
       serverSide: true,
-      buttons: ["copy", "excel", "csv", "pdf", "colvis"],
+      viewToggle: true,
     });
 
     NioApp.DataTable(".datatable-init-export-serverside-known-persons", {
@@ -148,7 +148,7 @@ $(function () {
       stripeClasses: ["nk-tb-item odd", "nk-tb-item even"],
       processing: true,
       serverSide: true,
-      buttons: ["copy", "excel", "csv", "pdf", "colvis"],
+      viewToggle: true,
     });
   };
 

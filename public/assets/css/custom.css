@@ -67,3 +67,39 @@
 .gallery.card.card-bordered:hover {
     box-shadow: 3px 3px 15px teal, 4px 4px 15px rgb(8, 118, 181);
 }
+
+.dt-view-buttons .btn-view-toggle.active {
+    background-color: #6576ff;
+    border-color: #6576ff;
+    color: #fff;
+}
+
+.dt-thumbnail-view table.dataTable thead {
+    display: none;
+}
+
+.dt-thumbnail-view table.dataTable tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.dt-thumbnail-view table.dataTable tbody tr {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #dbdfea;
+    border-radius: 6px;
+    padding: 0.75rem;
+    background: #fff;
+}
+
+.dark-mode .dt-thumbnail-view table.dataTable tbody tr {
+    border-color: #2c3748;
+    background: #141c26;
+}
+
+.dt-thumbnail-view table.dataTable tbody td {
+    border: none !important;
+    padding: 0.25rem 0 !important;
+    width: auto !important;
+}
